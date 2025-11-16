@@ -1,0 +1,68 @@
+.todo-app {
+  margin-top: 1rem;
+  max-width: 600px;
+  margin-inline: auto;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+form {
+  margin-bottom: 1rem;
+}
+
+form input {
+  margin-right: 0.5rem;
+}
+
+.form-error {
+  color: #b00020;
+  font-size: 0.9rem;
+  margin: 0.3rem 0;
+}
+
+button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-title {
+  font-weight: 500;
+}
+
+.todo-meta {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.overdue {
+  margin-left: 0.5rem;
+  font-weight: bold;
+  color: #b00020;
+}
+
+.filters,
+.sorters {
+  margin-top: 0.5rem;
+}
+
+.filters button,
+.sorters button {
+  margin-right: 0.25rem;
+}

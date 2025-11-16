@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+  // inga output, inga konstigheter
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Todo {
+  id        Int      @id @default(autoincrement())
+  title     String
+  deadline  DateTime
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
