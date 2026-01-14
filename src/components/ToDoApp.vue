@@ -8,14 +8,13 @@ type SortBy = 'none' | 'name' | 'deadline'
 interface Todo {
   id: number
   title: string
-  deadline: string // kommer som ISO-sträng från API:t
+  deadline: string 
   completed: boolean
   createdAt?: string
 }
 
 const API_BASE = 'http://localhost:3000'
 
-// state
 const todos = ref<Todo[]>([])
 const newTitle = ref('')
 const newDeadline = ref('')
@@ -29,7 +28,6 @@ const isFormValid = computed(
   () => newTitle.value.trim().length > 0 && newDeadline.value !== ''
 )
 
-// hämta todos från backend
 async function loadTodos() {
   try {
     const res = await fetch(`${API_BASE}/todos`)
@@ -40,12 +38,9 @@ async function loadTodos() {
   }
 }
 
-// skapa ny todo
 async function addTodo() {
-  // nollställ tidigare fel
   formError.value = ''
 
-  // enkel validering
   if (!isFormValid.value) {
     formError.value = 'Du måste ange både namn och deadline.'
     return
@@ -57,14 +52,13 @@ async function addTodo() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         title: newTitle.value.trim(),
-        deadline: newDeadline.value, // 'YYYY-MM-DD'
+        deadline: newDeadline.value, 
       }),
     })
 
     const created: Todo = await res.json()
     todos.value.push(created)
 
-    // töm formuläret
     newTitle.value = ''
     newDeadline.value = ''
   } catch (err) {
@@ -73,7 +67,6 @@ async function addTodo() {
   }
 }
 
-// ta bort todo
 async function removeTodo(id: number) {
   try {
     await fetch(`${API_BASE}/todos/${id}`, {
@@ -85,7 +78,6 @@ async function removeTodo(id: number) {
   }
 }
 
-// toggla completed
 async function toggleTodo(todo: Todo) {
   try {
     const res = await fetch(`${API_BASE}/todos/${todo.id}`, {
@@ -105,12 +97,10 @@ async function toggleTodo(todo: Todo) {
   }
 }
 
-// helper: format datum snyggt
 function formatDateForDisplay(dateStr: string): string {
   return dateStr.split('T')[0] ?? dateStr
 }
 
-// helper: overdue?
 function isOverdue(todo: Todo): boolean {
   if (todo.completed) return false
 
@@ -123,7 +113,6 @@ function isOverdue(todo: Todo): boolean {
   return deadlineDate < today
 }
 
-// filter + sort
 const visibleTodos = computed(() => {
   let list = todos.value
 
@@ -148,14 +137,12 @@ const visibleTodos = computed(() => {
   return sorted
 })
 
-// ladda todos när komponenten mountas
 onMounted(() => {
   loadTodos()
 })
 </script>
 <template>
   <div class="todo-app">
-    <!-- FORMULÄR: skapa ny todo -->
     <section>
       <h2>Skapa ny todo</h2>
 

@@ -7,13 +7,11 @@ const prisma = new PrismaClient()
 
 app.use(
   cors({
-    origin: 'http://localhost:5174',
-  })
+    origin: ['http://localhost:5173', 'http://localhost:5174']})
 )
 
 app.use(express.json())
 
-// SEED
 async function initDb() {
   const count = await prisma.todo.count()
   console.log('Todo count i DB:', count)
@@ -25,12 +23,12 @@ async function initDb() {
       data: [
         {
           title: 'Köpa havremjölk',
-          deadline: new Date('2025-11-10'), // ✅ rätt fältnamn
+          deadline: new Date('2025-11-10'), 
           completed: true,
         },
         {
           title: 'Plugga Vue and Cypress',
-          deadline: new Date('2025-11-30'), // ✅ rätt fältnamn
+          deadline: new Date('2025-11-30'), 
           completed: false,
         },
       ],
@@ -40,7 +38,6 @@ async function initDb() {
   }
 }
 
-// GET /todos
 app.get('/todos', async (req, res) => {
   try {
     const todos = await prisma.todo.findMany({
@@ -48,12 +45,11 @@ app.get('/todos', async (req, res) => {
     })
     res.json(todos)
   } catch (err) {
-    console.error(err) // ✅ conslole -> console
+    console.error(err) 
     res.status(500).json({ error: 'Failed to fetch todos' })
   }
 })
 
-// POST /todos
 app.post('/todos', async (req, res) => {
   try {
     const { title, deadline, completed } = req.body
@@ -77,10 +73,9 @@ app.post('/todos', async (req, res) => {
   }
 })
 
-// PATCH /todos/:id
 app.patch('/todos/:id', async (req, res) => {
   try {
-    const id = Number(req.params.id) // ✅ NUmber -> Number
+    const id = Number(req.params.id) 
     const { title, deadline, completed } = req.body
 
     const data = {}
@@ -100,7 +95,6 @@ app.patch('/todos/:id', async (req, res) => {
   }
 })
 
-// DELETE /todos/:id
 app.delete('/todos/:id', async (req, res) => {
   try {
     const id = Number(req.params.id)
@@ -121,6 +115,6 @@ const PORT = 3000
 app.listen(PORT, () => {
   console.log(`API kör på http://localhost:${PORT}`)
   initDb().catch((err) => {
-    console.error('Kunde inte seeda DB:', err) // ✅ punkt -> komma
+    console.error('Kunde inte seeda DB:', err) 
   })
 })

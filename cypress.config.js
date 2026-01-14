@@ -2,7 +2,7 @@ const { defineConfig } = require('cypress')
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: 'http://localhost:5174', // eller 5173 om det är den
+    baseUrl: 'http://localhost:5173', 
     supportFile: false,
 
     setupNodeEvents(on, config) {
